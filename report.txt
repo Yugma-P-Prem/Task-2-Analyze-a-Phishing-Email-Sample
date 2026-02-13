@@ -1,0 +1,44 @@
+Phishing Email Analysis Report
+
+Subject:
+CLIENTE PRIME - BRADESCO LIVELO: Seu cartão tem 92.990 pontos LIVELO expirando hoje!
+
+Sender:
+banco.bradesco@atendimento.com.br
+
+Tools Used:
+- MXToolbox Email Header Analyzer
+- EML Analyzer
+- VirusTotal
+
+Findings:
+
+1. SPF and DKIM Failures:
+- SPF Authentication: FAIL
+- DKIM Authentication: FAIL
+- DMARC: No DMARC record found
+
+This indicates the sender domain is not authorized to send emails on behalf of the real organization.
+
+2. Suspicious Sending IP:
+IP Address: 137.184.34.4
+ASN: DigitalOcean (cloud hosting)
+Legitimate banks do not send emails from cloud VPS servers.
+
+3. Suspicious URL:
+Extracted URL:
+https://blog1seguimentmydomaine2bra.me
+
+This domain does not belong to the official Bradesco bank domain.
+
+4. Social Engineering:
+Email uses urgency:
+"Seus pontos expiram hoje"
+This creates fear and forces quick action.
+
+5. HTML Email Content:
+Uses button like "Resgatar Agora" leading to external link.
+Typical phishing technique.
+
+Conclusion:
+This email is a phishing attempt designed to steal user credentials by impersonating Banco Bradesco Livelo service.
